@@ -1,12 +1,26 @@
-from flask import Flask
+from .database import (
+    cerrar_db,
+    create_item,
+    delete_item,
+    get_db_connection,
+    get_item,
+    init_db,
+    list_items,
+    update_item,
+)
+from .singleton_db import DatabaseSingleton, obtener_db
+from .singleton_db import cerrar_db as cerrar_singleton
 
-from .database import init_db
-
-app = Flask(__name__)
-app.config["DATABASE_PATH"] = "app_data.sqlite3"
-
-with app.app_context():
-    init_db(app.config["DATABASE_PATH"])
-
-# Importa rutas al final para evitar importaciones circulares.
-from . import routes  # noqa: E402,F401
+__all__ = [
+    "init_db",
+    "get_db_connection",
+    "create_item",
+    "list_items",
+    "get_item",
+    "update_item",
+    "delete_item",
+    "cerrar_db",
+    "DatabaseSingleton",
+    "obtener_db",
+    "cerrar_singleton",
+]

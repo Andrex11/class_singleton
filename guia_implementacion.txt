@@ -1,4 +1,4 @@
-Descripción Detallada de Cada Paso
+Descripción Detallada de Cada Paso  
 
 Paso 1: Crear laatributo de clase y el método __new__
 
